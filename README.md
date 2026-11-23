@@ -1,14 +1,14 @@
 # Improved GraDe for Blind Separation of Graph Signals
 
-This repository provides a Python implementation of **improved GraDe
-(ImGraDe)**, a method for blind source separation of Gaussian graph signals
+This repository provides an implementation of **improved GraDe
+(ImGraDe)** algorithm, a method for blind source separation of Gaussian graph signals
 introduced in [*An Improved GraDe Method for Blind Separation of Graph
 Signals*](https://doi.org/10.1109/TSP.2023.3331264) .
 
 The method uses the spectral representation of graph signals to reduce the
 influence of outlier eigenvalues of the graph adjacency matrix, which
 increases the diagonality of graph autocovariance matrices and improves
-separation quality. The original **GraDe** algorithm is also implemented.
+separation quality. The original GraDe algorithm is also implemented.
 The experiments use Gaussian graph moving-average signals to compare the
 two methods on Barabási–Albert, Erdős–Rényi, sensor network, geometric,
 and stochastic block graphs.
