@@ -1,27 +1,21 @@
 import numpy as np
 
-from .separation import calculate_sdr, graph_jd
+from .separation import GraDe, ImGraDe, calculate_sdr
 from .signals import gma_sources, normalized_theta, source_moments
 
 
 def compare_once(graph, removed):
-    if not 0 <= removed < graph.n_nodes:
-        raise ValueError("Removed components must be fewer than the graph nodes.")
-
+    """Generate one mixture and return per-source SDR for GraDe and ImGraDe."""
     rng = np.random.default_rng()
-    u, d, _ = graph.svd()
+    _, d, _ = graph.svd()
     sources = gma_sources(graph.adjacency, normalized_theta(d, 4))
     observations = rng.standard_normal((4, 4)) @ sources
 
-    baseline = graph_jd(observations, graph.adjacency, center=True)
+    estimated_GraDe = GraDe(observations, graph)
+    estimated_ImGraDe = ImGraDe(observations, graph, removed)
 
-    spectral = u.T @ observations.T
-    spectral[:removed] = 0
-    filtered = (u @ spectral).T
-    proposed = graph_jd(filtered, graph.adjacency)
-
-    SDR_GraDe = calculate_sdr(np.linalg.solve(baseline, observations), sources)
-    SDR_ImGraDe = calculate_sdr(np.linalg.solve(proposed, observations), sources)
+    SDR_GraDe = calculate_sdr(estimated_GraDe, sources)
+    SDR_ImGraDe = calculate_sdr(estimated_ImGraDe, sources)
     return SDR_GraDe, SDR_ImGraDe
 
 

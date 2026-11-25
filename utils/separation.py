@@ -4,6 +4,37 @@ import numpy as np
 # from fast_bss_eval import bss_eval_sources
 
 
+def GraDe(observations, graph, order=1):
+    """Separate graph signals using the original GraDe algorithm.
+
+    Inputs: observations (P signals by N nodes), graph (utils.graph.Graph),
+    and order (number of graph-shift powers).
+    Returns: estimated sources (P by N), up to source order and scale.
+    """
+    mixing = graph_jd(observations, graph.adjacency, order=order, center=True)
+    return np.linalg.solve(mixing, observations)
+
+
+def ImGraDe(observations, graph, removed=1, order=1):
+    """Separate graph signals using improved GraDe.
+
+    Inputs: observations (P signals by N nodes), graph (utils.graph.Graph),
+    removed (number of leading adjacency SVD components to ignore),
+    and order (number of graph-shift powers).
+    Returns: estimated sources (P by N), up to source order and scale.
+    """
+    if not 0 <= removed < graph.n_nodes:
+        raise ValueError("Removed components must be fewer than the graph nodes.")
+
+    u, _, _ = graph.svd()
+    spectral = u.T @ observations.T
+    spectral[:removed] = 0
+    filtered = (u @ spectral).T
+
+    mixing = graph_jd(filtered, graph.adjacency, order=order)
+    return np.linalg.solve(mixing, observations)
+
+
 def graph_jd(signals, adjacency, order=1, center=False):
     """Apply the whitening and joint rotations used by Graph_JD and Graph_JD_0."""
     p, n = signals.shape
