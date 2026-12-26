@@ -1,7 +1,7 @@
 from itertools import permutations
 
 import numpy as np
-# from fast_bss_eval import bss_eval_sources
+from fast_bss_eval import bss_eval_sources
 
 
 def GraDe(observations, graph, order=1):
@@ -93,7 +93,7 @@ def calculate_sdr(estimated, sources):
     """Calculate SDR."""
 
     # If you use bss_eval,
-    # return bss_eval_sources(sources, estimated)[0]
+    return bss_eval_sources(sources, estimated)[0]
 
     p = len(sources)
     energy = np.sum(sources**2, axis=1)
