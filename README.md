@@ -1,5 +1,3 @@
-# Improved GraDe for Blind Separation of Graph Signals
-
 This repository provides an implementation of **improved GraDe
 (ImGraDe)** algorithm, a method for blind source separation of Gaussian graph signals
 introduced in [*An Improved GraDe Method for Blind Separation of Graph
